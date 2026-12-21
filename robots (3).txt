@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://a61714.github.io/japanese-with-ren/sitemap.xml
