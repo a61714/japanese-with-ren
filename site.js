@@ -42,6 +42,7 @@
     /* ---------------- social links (one list, every page) ---------------- */
     var SOCIALS = [
         { key: 'youtube', label: 'يوتيوب', url: 'https://youtube.com/@ren_nihongo', handle: '@ren_nihongo' },
+        { key: 'instagram', label: 'إنستجرام', url: 'https://www.instagram.com/nihongowith_ren', handle: '@nihongowith_ren' },
         { key: 'facebook', label: 'فيسبوك', url: 'https://www.facebook.com/share/1HHhsEmRT9/', handle: 'Ren Sensei' }
     ];
     var ICONS = {
