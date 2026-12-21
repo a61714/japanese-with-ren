@@ -38,6 +38,40 @@
         speak(el.getAttribute('data-speak'));
     });
 
+
+    /* ---------------- social links (one list, every page) ---------------- */
+    var SOCIALS = [
+        { key: 'youtube', label: 'يوتيوب', url: 'https://youtube.com/@ren_nihongo', handle: '@ren_nihongo' },
+        { key: 'facebook', label: 'فيسبوك', url: 'https://www.facebook.com/share/1HHhsEmRT9/', handle: 'Ren Sensei' }
+    ];
+    var ICONS = {
+        youtube: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.7-1.8C18.3 5 12 5 12 5s-6.3 0-7.9.5A2.5 2.5 0 0 0 2.4 7.3C2 8.8 2 12 2 12s0 3.2.4 4.7c.2.9.9 1.6 1.7 1.8C5.7 19 12 19 12 19s6.3 0 7.9-.5a2.5 2.5 0 0 0 1.7-1.8C22 15.2 22 12 22 12zM10 15.5v-7l6 3.5-6 3.5z"/></svg>',
+        facebook: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.7l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg>',
+        instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
+        tiktok: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.4 2.2 1.7 3.6 3.9 3.8v2.7c-1.5.1-2.9-.4-4-1.2v5.9c0 3.5-2.4 5.8-5.6 5.8A5.4 5.4 0 0 1 5.4 14c0-3 2.4-5.3 5.5-5.2v2.8c-1.5-.2-2.8.8-2.8 2.3 0 1.4 1.1 2.4 2.5 2.4 1.5 0 2.5-1 2.5-2.6V3h3.4z"/></svg>',
+        telegram: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 19 19.1c-.2 1-.8 1.2-1.6.8l-4.4-3.3-2.1 2c-.2.2-.4.4-.9.4l.3-4.4 8-7.2c.3-.3 0-.5-.5-.2L6.9 12.4 2.6 11c-.9-.3-.9-.9.2-1.3l17.7-6.8c.8-.3 1.5.2 1.4 1.4z"/></svg>'
+    };
+
+    function paintSocials() {
+        var live = SOCIALS.filter(function (s) { return s.url; });
+        var rows = document.querySelectorAll('[data-social-row]');
+        for (var i = 0; i < rows.length; i++) {
+            rows[i].innerHTML = live.map(function (s) {
+                return '<a class="social-btn" href="' + s.url + '" target="_blank" rel="noopener">' +
+                    (ICONS[s.key] || '') + '<span>' + s.label + '</span>' +
+                    (s.handle ? '<span class="handle">' + s.handle + '</span>' : '') + '</a>';
+            }).join('');
+        }
+        var lists = document.querySelectorAll('[data-social-list]');
+        for (var j = 0; j < lists.length; j++) {
+            var html = live.map(function (s) {
+                return '<li><a href="' + s.url + '" target="_blank" rel="noopener">' + s.label + '</a></li>';
+            }).join('');
+            lists[j].insertAdjacentHTML('afterbegin', html);
+        }
+    }
+    paintSocials();
+
     /* ---------------- progress ---------------- */
     function getDone() {
         try { return JSON.parse(localStorage.getItem('renDone') || '[]'); } catch (err) { return []; }
