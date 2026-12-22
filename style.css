@@ -1583,3 +1583,31 @@ a.card:hover {
         scroll-behavior: auto;
     }
 }
+
+/* ===== HERO BACKGROUND VARIANT A — plain and quiet ===== */
+.hero{
+    background:#FAF7F4;
+    color:var(--ink);
+    border-bottom:1px solid rgba(23,19,37,.08);
+}
+.hero::before{content:none}
+.hero::after{content:none}
+.hero h1::before{
+    content:"";
+    display:block;
+    width:56px;
+    height:3px;
+    border-radius:2px;
+    background:linear-gradient(90deg,var(--purple) 0%,var(--pink) 100%);
+    margin-bottom:20px;
+}
+.hero .eyebrow{background:rgba(75,42,160,.07);border:1px solid rgba(75,42,160,.18);color:var(--purple)}
+.hero h1{color:var(--purple)}
+.hero .lede{color:var(--ink-2)}
+.hero .btn-white{background:var(--purple);color:#fff;box-shadow:0 12px 26px rgba(75,42,160,.26)}
+.hero .btn-white:hover{background:var(--purple-700);color:#fff}
+.hero .btn-ghost{background:transparent;color:var(--purple);border:1.5px solid rgba(75,42,160,.35)}
+.hero .btn-ghost:hover{background:rgba(75,42,160,.06);color:var(--purple-700)}
+.hero-stats{border-top:1px solid rgba(75,42,160,.14)}
+.hero-stats div{color:var(--muted)}
+.hero-stats strong{color:var(--purple)}
