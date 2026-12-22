@@ -1449,6 +1449,21 @@ a.card:hover {
     .footer-grid>div:first-child {
         grid-column: 1 / -1;
     }
+
+    /* wide phrase tables scroll inside their card instead of stretching the page */
+    .lesson-body {
+        min-width: 0;
+    }
+
+    .phrase-table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .phrase-table .romaji {
+        white-space: normal;
+    }
 }
 
 .footer-grid ul {
