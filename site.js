@@ -1,4 +1,4 @@
-/* 日本語クイズ — shared behaviour: nav, search, filters, quiz, progress, speech. */
+/* 蓮の日本語 — shared behaviour: nav, search, filters, quiz, progress, speech. */
 (function () {
     'use strict';
 
