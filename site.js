@@ -15,7 +15,48 @@
         });
     }
 
-    /* ---------------- speech ---------------- */
+    /* ---------------- pronunciation audio ---------------- */
+    // One recorded clip per sound, in audio/kana/ (named by romaji) and
+    // audio/words/. Hiragana and katakana point at the same clip, because the
+    // sound is the same. Device speech is only the fallback, for a browser
+    // that cannot play the clip.
+    var clips = {};
+    var playing = null;
+
+    function clipFor(src) {
+        if (!clips[src]) {
+            var a = new Audio();
+            a.preload = 'auto';
+            a.src = src;
+            clips[src] = a;
+        }
+        return clips[src];
+    }
+
+    function playClip(src, el) {
+        var a = clipFor(src);
+        if (playing && playing !== a) { playing.pause(); playing.currentTime = 0; }
+        try { a.currentTime = 0; } catch (err) { /* not loaded yet */ }
+        playing = a;
+        if (el) {
+            el.classList.add('playing');
+            a.onended = function () { el.classList.remove('playing'); if (playing === a) playing = null; };
+        }
+        a.onerror = function () {
+            delete clips[src];
+            if (el) el.classList.remove('playing');
+            if (el) speak(el.getAttribute('data-speak'));
+        };
+        var p = a.play();
+        if (p && p.catch) {
+            p.catch(function () {
+                if (el) el.classList.remove('playing');
+                if (el) speak(el.getAttribute('data-speak'));
+            });
+        }
+    }
+
+    /* ---------------- speech (fallback only) ---------------- */
     function speak(text) {
         if (!('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();
@@ -31,11 +72,18 @@
         window.speechSynthesis.speak(u);
     }
 
+    // warm the clip as the finger goes down, so the first tap is not silent
+    document.addEventListener('pointerdown', function (e) {
+        var el = e.target.closest('[data-audio]');
+        if (el) clipFor(el.getAttribute('data-audio'));
+    }, { passive: true });
+
     document.addEventListener('click', function (e) {
         var el = e.target.closest('[data-speak]');
         if (!el) return;
         e.preventDefault();
-        speak(el.getAttribute('data-speak'));
+        var src = el.getAttribute('data-audio');
+        if (src) { playClip(src, el); } else { speak(el.getAttribute('data-speak')); }
     });
 
 

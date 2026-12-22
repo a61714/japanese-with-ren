@@ -920,6 +920,12 @@ a.card:hover {
     border-color: var(--purple);
 }
 
+.speak.playing {
+    background: var(--purple);
+    color: #fff;
+    border-color: var(--purple);
+}
+
 /* Callouts */
 
 .note {
@@ -999,6 +1005,12 @@ a.card:hover {
     border-color: var(--purple);
     box-shadow: var(--shadow);
     transform: translateY(-2px);
+}
+
+.kana-cell.playing {
+    border-color: var(--purple);
+    background: var(--bg-2);
+    box-shadow: var(--shadow);
 }
 
 .kana-cell .k {
