@@ -307,4 +307,31 @@
             }).then(reveal).catch(reveal);
         });
     }
+/* ---------------- language choice ---------------- */
+(function () {
+    var KEY = 'ren-lang';
+    var pageLang = document.documentElement.getAttribute('lang') || 'ar';
+    var stored = null;
+    try { stored = localStorage.getItem(KEY); } catch (e) { }
+
+    if (stored && stored !== pageLang) {
+        var pick = document.querySelector('.lang-switch a[data-lang="' + stored + '"][data-twin="1"]');
+        if (pick) { location.replace(pick.getAttribute('href')); return; }
+    }
+
+    var box = document.querySelector('.lang-switch');
+    if (box) {
+        box.addEventListener('click', function (e) {
+            var a = e.target.closest ? e.target.closest('a[data-lang]') : null;
+            if (!a) return;
+            try { localStorage.setItem(KEY, a.getAttribute('data-lang')); } catch (err) { }
+        });
+    }
+
+    document.addEventListener('click', function (e) {
+        var open = document.querySelector('.lang-switch[open]');
+        if (open && !open.contains(e.target)) open.removeAttribute('open');
+    });
+})();
+
 })();

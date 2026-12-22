@@ -1758,3 +1758,143 @@ a.card:hover {
         opacity: .055;
     }
 }
+/* ---------- language switch ---------- */
+.lang-switch {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.lang-switch summary {
+    list-style: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink-2);
+    font-weight: 700;
+    font-size: .85rem;
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+}
+
+.lang-switch summary::-webkit-details-marker {
+    display: none;
+}
+
+.lang-switch summary::after {
+    content: "▾";
+    font-size: .7em;
+    opacity: .55;
+}
+
+.lang-switch[open] summary {
+    border-color: rgba(75, 42, 160, .35);
+    color: var(--purple);
+}
+
+.lang-switch ul {
+    position: absolute;
+    inset-inline-end: 0;
+    top: calc(100% + 8px);
+    z-index: 60;
+    min-width: 150px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(23, 19, 37, .16);
+}
+
+.lang-switch li {
+    margin: 0;
+}
+
+.lang-switch a {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 10px;
+    color: var(--ink-2);
+    font-weight: 600;
+    font-size: .92rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.lang-switch a:hover {
+    background: var(--bg);
+    color: var(--purple);
+}
+
+.lang-switch a[aria-current="true"] {
+    color: var(--purple);
+    background: rgba(75, 42, 160, .07);
+}
+
+@media (max-width: 900px) {
+    .lang-switch summary {
+        height: 40px;
+        padding: 0 11px;
+        font-size: .82rem;
+    }
+
+    .lang-switch ul {
+        inset-inline-end: 0;
+    }
+}
+
+@media (max-width: 400px) {
+    .logo-text small {
+        display: none;
+    }
+}
+
+/* ---------- Latin and Chinese reading ---------- */
+html[lang="en"] {
+    --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-display: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+html[lang="zh"] {
+    --font: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+    --font-display: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+}
+
+/* phone header: keep the wordmark and the language pill, drop what crowds them */
+@media (max-width: 900px) {
+    .site-header .bar {
+        gap: 10px;
+    }
+
+    .lang-switch summary {
+        height: 38px;
+        padding: 0 10px;
+    }
+}
+
+@media (max-width: 520px) {
+    .logo .brand-badge {
+        display: none;
+    }
+
+    .logo .logo-text small {
+        display: none;
+    }
+
+    .logo .logo-text {
+        font-size: 1.02rem;
+    }
+
+    .lang-switch summary {
+        height: 36px;
+        padding: 0 9px;
+        font-size: .78rem;
+    }
+}
