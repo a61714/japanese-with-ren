@@ -1898,3 +1898,24 @@ html[lang="zh"] {
         font-size: .78rem;
     }
 }
+
+/* ===== Inner-page hero: the same plain treatment as the home hero ===== */
+.page-hero{
+    background:#FAF7F4;
+    color:var(--ink);
+    border-bottom:1px solid rgba(23,19,37,.08);
+}
+.page-hero::after{content:none}
+.page-hero h1::before{
+    content:"";
+    display:block;
+    width:56px;
+    height:3px;
+    border-radius:2px;
+    background:linear-gradient(90deg,var(--purple) 0%,var(--pink) 100%);
+    margin-bottom:20px;
+}
+.page-hero h1{color:var(--purple)}
+.page-hero p{color:var(--ink-2)}
+.page-hero .crumbs{color:var(--muted)}
+.page-hero .crumbs a{color:var(--purple)}
